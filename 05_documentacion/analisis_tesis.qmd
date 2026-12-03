@@ -32,8 +32,8 @@ library(ggplot2)
 
 # Importar los datos desde el archivo Excel
 datos <- readxl::read_excel(
-  "data/raw/HUMEDAD_DATOS_GRAFICO OTOÑO 2025_VERSIÓN FINAL.xlsx"
-)
+"../01_datos/datos_crudos/HUMEDAD_DATOS_GRAFICO OTOÑO 2025_VERSIÓN FINAL.xlsx"
+  )
 
 # Revisar las primeras observaciones
 head(datos)
