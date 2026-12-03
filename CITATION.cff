@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Si utiliza este proyecto, por favor cite este trabajo."
+type: software
+title: "Análisis exploratorio de humedad del suelo bajo diferentes coberteras vegetales"
+authors:
+  - family-names: Curiqueo
+    given-names: Rosalia
+version: 1.0.0
+date-released: 2026-12-03
+repository-code: "https://github.com/rosalia135/portafolio-agronomia"
+license: MIT

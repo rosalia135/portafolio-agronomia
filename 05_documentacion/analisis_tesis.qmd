@@ -6,19 +6,30 @@ format: html
 
 # 1. Introducción
 
-Este documento presenta un análisis exploratorio de la humedad del suelo bajo diferentes tipos de coberteras vegetales. Se utilizaron mediciones obtenidas mediante una sonda TDR 350 durante el otoño de 2025.
+Este documento presenta un análisis exploratorio de la humedad volumétrica del suelo bajo diferentes tipos de coberteras vegetales. Se utilizaron mediciones obtenidas mediante una sonda TDR 350 durante el otoño de 2025.
 
 # 2. Objetivo
 
-Evaluar el comportamiento de la humedad volumétrica del suelo según el tipo de cultivo y la profundidad de medición.
+Evaluar el comportamiento de la humedad volumétrica del suelo según el tipo de cultivo, tratamiento, profundidad de medición y variación temporal.
 
 # 3. Materiales y métodos
 
-Se analizaron 5.033 registros correspondientes a tres categorías de cultivo: Multispecies, Oat y Fallow. Las mediciones de humedad volumétrica (VWC) se realizaron a 7, 12 y 20 cm de profundidad.
+Se analizaron 5.033 registros correspondientes a tres categorías de cultivo: Multispecies, Oat y Fallow.
 
-Los datos fueron importados desde Excel, sometidos a una revisión de calidad, procesados y analizados mediante R.
+Las mediciones de humedad volumétrica (VWC) se realizaron a 7, 12 y 20 cm de profundidad. Los tratamientos considerados fueron Grazing, Incorporation, Soiling y Fallow, según correspondía a cada cultivo.
 
-# 4. Resultados preliminares
+Los datos fueron revisados, procesados y analizados mediante R. Se realizaron análisis descriptivos y visualizaciones.
+
+# 4. Preguntas exploratorias
+
+1. ¿Cómo varía la humedad volumétrica entre los tipos de cultivo y las profundidades?
+2. ¿Cómo se distribuye la humedad volumétrica según los tratamientos y las profundidades?
+3. ¿Cómo varía temporalmente la humedad del suelo según el cultivo y la profundidad?
+4. ¿Cómo varía la humedad volumétrica entre tratamientos, cultivos y profundidades?
+
+# 5. Resultados preliminares
+
+## 5.1. Humedad según cultivo y profundidad
 
 La humedad volumétrica promedio aumentó con la profundidad en las tres categorías de cultivo.
 
@@ -28,14 +39,50 @@ A 12 cm, los promedios fueron 24,4 % para Multispecies, 24,2 % para Oat y 23,4 %
 
 A 20 cm, los valores fueron similares, entre 29,6 % y 29,8 %.
 
-Estos resultados son descriptivos y no permiten establecer diferencias estadísticamente significativas entre cultivos.
+## 5.2. Humedad según tratamientos
 
-# 5. Conclusiones preliminares
+Se exploró la distribución de la humedad volumétrica considerando los tratamientos y las profundidades de medición.
 
-En los tres tipos de cultivo se observó un aumento de la humedad volumétrica promedio con la profundidad. Multispecies presentó valores ligeramente superiores en las capas de 7 y 12 cm. Será necesario realizar análisis estadísticos adicionales para evaluar si estas diferencias son significativas.
+## 5.3. Variación temporal de la humedad
 
-# 6. Archivos de resultados
+El análisis temporal permitió examinar los cambios de humedad volumétrica durante el período de medición. El número de fechas disponibles varió según la profundidad.
 
-- Gráfico: 04_resultados/graficos/humedad_por_cultivo.png
-- Tabla: 04_resultados/tablas/resumen_humedad.csv
-- Base procesada: 01_datos/datos_procesados/humedad_datos_limpios.csv
+## 5.4. Interacción entre cultivo, tratamiento y profundidad
+
+En Multispecies y Oat se compararon Grazing, Incorporation y Soiling.
+
+A 7 cm, Multispecies con Grazing presentó el promedio más alto (17,1 %).
+
+A 12 cm, Oat con Grazing alcanzó 25,0 %, mientras que Multispecies con Incorporation registró 24,7 %.
+
+A 20 cm, los promedios fueron similares entre tratamientos y cultivos, variando entre 29,6 % y 30,0 %.
+
+# 6. Conclusiones preliminares
+
+En general, la humedad volumétrica promedio aumentó con la profundidad en los tres tipos de cultivo.
+
+Las diferencias entre cultivos y tratamientos fueron más visibles en las profundidades superficiales, mientras que a 20 cm los valores fueron similares.
+
+Los resultados son descriptivos y no permiten establecer diferencias estadísticamente significativas ni atribuir causalidad a los tratamientos.
+
+# 7. Archivos de resultados
+
+## Tablas
+
+- `04_resultados/tablas/resumen_pregunta1.csv`
+- `04_resultados/tablas/resumen_pregunta2.csv`
+- `04_resultados/tablas/resumen_pregunta3.csv`
+- `04_resultados/tablas/resumen_pregunta4.csv`
+
+## Figuras
+
+- `04_resultados/graficos/figura_pregunta1.png`
+- `04_resultados/graficos/figura_pregunta2.png`
+- `04_resultados/graficos/figura_pregunta3.png`
+- `04_resultados/graficos/figura_pregunta3_general.png`
+- `04_resultados/graficos/figura_mapa_calor_humedad.png`
+- `04_resultados/graficos/figura_pregunta4_interaccion.png`
+
+## Base de datos procesada
+
+- `01_datos/datos_procesados/humedad_datos_limpios.csv`
