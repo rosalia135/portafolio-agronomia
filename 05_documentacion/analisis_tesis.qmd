@@ -1,0 +1,41 @@
+---
+title: "Análisis exploratorio de humedad del suelo"
+author: "Rosalía Curiqueo"
+format: html
+---
+
+# 1. Introducción
+
+Este documento presenta un análisis exploratorio de la humedad del suelo bajo diferentes tipos de coberteras vegetales. Se utilizaron mediciones obtenidas mediante una sonda TDR 350 durante el otoño de 2025.
+
+# 2. Objetivo
+
+Evaluar el comportamiento de la humedad volumétrica del suelo según el tipo de cultivo y la profundidad de medición.
+
+# 3. Materiales y métodos
+
+Se analizaron 5.033 registros correspondientes a tres categorías de cultivo: Multispecies, Oat y Fallow. Las mediciones de humedad volumétrica (VWC) se realizaron a 7, 12 y 20 cm de profundidad.
+
+Los datos fueron importados desde Excel, sometidos a una revisión de calidad, procesados y analizados mediante R.
+
+# 4. Resultados preliminares
+
+La humedad volumétrica promedio aumentó con la profundidad en las tres categorías de cultivo.
+
+A 7 cm, Multispecies presentó un promedio de 16,4 %, mientras que Oat y Fallow registraron 14,8 %.
+
+A 12 cm, los promedios fueron 24,4 % para Multispecies, 24,2 % para Oat y 23,4 % para Fallow.
+
+A 20 cm, los valores fueron similares, entre 29,6 % y 29,8 %.
+
+Estos resultados son descriptivos y no permiten establecer diferencias estadísticamente significativas entre cultivos.
+
+# 5. Conclusiones preliminares
+
+En los tres tipos de cultivo se observó un aumento de la humedad volumétrica promedio con la profundidad. Multispecies presentó valores ligeramente superiores en las capas de 7 y 12 cm. Será necesario realizar análisis estadísticos adicionales para evaluar si estas diferencias son significativas.
+
+# 6. Archivos de resultados
+
+- Gráfico: 04_resultados/graficos/humedad_por_cultivo.png
+- Tabla: 04_resultados/tablas/resumen_humedad.csv
+- Base procesada: 01_datos/datos_procesados/humedad_datos_limpios.csv
