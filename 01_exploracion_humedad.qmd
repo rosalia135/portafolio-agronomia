@@ -1,0 +1,162 @@
+
+---
+title: "Exploración de datos de humedad del suelo"
+author: "Rosalía Curiqueo"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: true
+    code-fold: true
+    df-print: paged
+lang: es
+---
+
+# 1. Introducción
+
+La presente exploración de datos se relaciona con mi investigación de tesis, cuyo objetivo es evaluar el efecto de diferentes coberteras vegetales sobre la humedad del perfil del suelo.
+
+El análisis considera mediciones de humedad volumétrica a diferentes profundidades, con la finalidad de explorar el comportamiento de esta variable según el tipo de cultivo o cobertura vegetal y su distribución en el perfil del suelo.
+
+# 2. Objetivo
+
+Explorar los datos de humedad volumétrica del suelo, considerando los diferentes tipos de coberteras vegetales y las profundidades de medición.
+
+# 3. Importación y revisión de datos
+
+```{r}
+# Cargar paquetes necesarios
+library(readxl)
+library(dplyr)
+library(ggplot2)
+
+# Importar los datos desde el archivo Excel
+datos <- read_excel(
+  "HUMEDAD_DATOS_GRAFICO OTOÑO 2025_VERSIÓN FINAL.xlsx"
+)
+
+# Revisar las primeras observaciones
+head(datos)
+```
+
+## 3.1. Validación de los datos
+
+```{r}
+# Comprobar que existan las variables necesarias
+variables_necesarias <- c(
+  "CULTIVO",
+  "PROFUNDIDAD",
+  "VWC",
+  "Time"
+)
+
+stopifnot(all(variables_necesarias %in% names(datos)))
+
+# Revisar dimensiones y estructura
+dim(datos)
+str(datos)
+
+# Revisar valores faltantes
+colSums(is.na(datos[variables_necesarias]))
+
+# Identificar cultivos y profundidades
+unique(datos$CULTIVO)
+sort(unique(datos$PROFUNDIDAD))
+```
+
+# 4. Exploración de datos
+
+## 4.1. Humedad volumétrica promedio
+
+Se calcula el promedio de humedad volumétrica para cada tipo de cultivo y profundidad de medición.
+
+```{r}
+resumen_humedad <- datos %>%
+  group_by(CULTIVO, PROFUNDIDAD) %>%
+  summarise(
+    humedad_promedio = mean(VWC, na.rm = TRUE),
+    numero_mediciones = sum(!is.na(VWC)),
+    .groups = "drop"
+  )
+
+resumen_humedad
+```
+
+## 4.2. Comportamiento de la humedad según profundidad
+
+```{r}
+ggplot(
+  datos,
+  aes(
+    x = factor(PROFUNDIDAD),
+    y = VWC,
+    color = CULTIVO,
+    group = CULTIVO
+  )
+) +
+  stat_summary(
+    fun = mean,
+    geom = "line",
+    linewidth = 1
+  ) +
+  stat_summary(
+    fun = mean,
+    geom = "point",
+    size = 3
+  ) +
+  labs(
+    title = "Humedad volumétrica según cultivo y profundidad",
+    x = "Profundidad (cm)",
+    y = "Humedad volumétrica (VWC)",
+    color = "Cultivo"
+  ) +
+  theme_minimal()
+```
+
+## 4.3. Distribución de las mediciones
+
+```{r}
+ggplot(
+  datos,
+  aes(
+    x = factor(PROFUNDIDAD),
+    y = VWC,
+    fill = CULTIVO
+  )
+) +
+  geom_boxplot(
+    na.rm = TRUE,
+    position = position_dodge(width = 0.8)
+  ) +
+  labs(
+    title = "Distribución de la humedad volumétrica",
+    x = "Profundidad (cm)",
+    y = "Humedad volumétrica (VWC)",
+    fill = "Cultivo"
+  ) +
+  theme_minimal()
+```
+
+# 5. Resultados e interpretación
+
+La exploración de los datos permite observar el comportamiento de la humedad volumétrica según las categorías de cultivo y las profundidades de medición.
+
+Los resultados descriptivos muestran un aumento de la humedad volumétrica promedio desde los 7 hasta los 20 cm en las tres categorías evaluadas. Multispecies presenta una humedad promedio ligeramente superior a 7 cm, mientras que a 12 y 20 cm los valores promedio son similares entre los cultivos.
+
+Estas observaciones corresponden a una exploración descriptiva y no permiten, por sí solas, establecer diferencias estadísticamente significativas entre los tratamientos.
+
+# 6. Conclusiones
+
+La exploración de los datos permitió identificar variaciones en la humedad volumétrica del suelo según el tipo de cultivo y la profundidad de medición.
+
+En general, se observó un aumento de la humedad promedio desde los 7 hasta los 20 cm en las tres categorías evaluadas.
+
+Este análisis constituye una primera aproximación para comprender el comportamiento de la humedad en el perfil del suelo y orientar los análisis posteriores de la investigación.
+
+# 7. Consideraciones
+
+- Los datos utilizados corresponden a mediciones de humedad volumétrica (VWC).
+- Las profundidades consideradas son 7, 12 y 20 cm.
+- Los resultados presentados son descriptivos.
+- Las categorías de cultivo presentes en la base de datos son Multispecies, Oat y Fallow.
+- La exploración no reemplaza el análisis estadístico necesario para evaluar formalmente las diferencias entre tratamientos.
