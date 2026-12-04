@@ -1,7 +1,20 @@
-# Proyecto de investigación: Coberteras vegetales y humedad del suelo
+# Coberteras vegetales y humedad del suelo
 
-**Autora:** Rosalía Curiqueo  
-**Programa:** Magíster en Fisiología y Producción Vegetal
+Proyecto de investigación del Magíster en Fisiología y Producción Vegetal. Explora cómo varía la humedad volumétrica del suelo bajo tres tipos de coberteras vegetales (Multispecies, Oat y Fallow), considerando distintas profundidades del perfil, tratamientos de manejo y fechas de evaluación.
+
+📊 **Informe final:** [Ver informe de análisis](https://rosalia135.github.io/portafolio-agronomia/) · [código fuente](https://github.com/rosalia135/portafolio-agronomia/blob/proyecto-tesis/05_documentacion/analisis_tesis.qmd)
+
+**Anexos:** [resultados principales](05_documentacion/resultados_pregunta1.md) · [diccionario de datos](05_documentacion/diccionario_datos.md) · [descripción del conjunto de datos](05_documentacion/descripcion_dataset.md) · [lectura de gráficos](05_documentacion/lectura_graficos.md)
+
+## Pregunta principal de investigación
+
+¿Cómo varía la humedad volumétrica del suelo entre los distintos tipos de coberteras vegetales (Multispecies, Oat y Fallow), considerando las profundidades de 7, 12 y 20 cm?
+
+## Análisis complementarios
+
+1. ¿Cómo varía la humedad del suelo entre los tratamientos de manejo?
+2. ¿Cómo cambia la humedad volumétrica durante el período de evaluación?
+3. ¿Cómo interactúan el tipo de cultivo, el tratamiento y la profundidad en la distribución de la humedad?
 
 ## 1. Descripción del proyecto
 
