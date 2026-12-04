@@ -5,11 +5,14 @@
 
 ## 1. Descripción del proyecto
 
-Este proyecto analiza la dinámica de la humedad del perfil del suelo bajo diferentes tipos de coberteras vegetales y tratamientos de manejo. Se utilizan mediciones de humedad volumétrica del suelo (VWC) obtenidas durante el período de evaluación.
+La disponibilidad de agua en el suelo es un factor fundamental para el desarrollo de los cultivos y el funcionamiento de los sistemas agrícolas. En este contexto, las coberteras vegetales representan una estrategia de manejo que puede modificar las condiciones del suelo y su dinámica hídrica. Su efecto puede variar según el tipo de cobertura, las condiciones de manejo y la profundidad del perfil evaluado.
+
+Este proyecto estudia la dinámica de la humedad volumétrica del suelo bajo diferentes tipos de coberteras vegetales, considerando su distribución en el perfil y su variación durante el período de evaluación. El propósito es aportar antecedentes que permitan comprender mejor el comportamiento de la humedad del suelo en sistemas agrícolas con distintas coberturas.
+
 
 ## 2. Objetivo
 
-Explorar las variaciones de la humedad volumétrica del suelo entre los tipos de coberteras vegetales, tratamientos de manejo y profundidades evaluadas.
+Evaluar cómo varía la humedad volumétrica del perfil del suelo bajo tres tipos de coberteras vegetales (Multispecies, Oat y Fallow), considerando las profundidades de 7, 12 y 20 cm, con el propósito de identificar patrones de distribución de la humedad asociados a los distintos sistemas de cobertura.
 
 ## 3. Características del conjunto de datos
 
@@ -19,51 +22,33 @@ Explorar las variaciones de la humedad volumétrica del suelo entre los tipos de
 - **Variable principal:** humedad volumétrica (VWC, %).
 - **Base de datos procesada:** `01_datos/datos_procesados/humedad_datos_limpios.csv`.
 
-## 4. Preguntas exploratorias
+## 4. Enfoque metodológico
 
-El análisis se organiza en cuatro preguntas que permiten estudiar la humedad del suelo desde distintas perspectivas.
+El proyecto utiliza registros de humedad del suelo obtenidos mediante mediciones con el equipo FieldScout TDR 350. La variable principal corresponde al contenido volumétrico de agua del suelo (VWC), expresado en porcentaje.
 
-### Pregunta 1. Coberteras vegetales y profundidad
+El análisis considera tres tipos de cultivo o cobertura (Multispecies, Oat y Fallow) y tres profundidades de medición (7, 12 y 20 cm). Además, se consideran los tratamientos de manejo y las fechas de evaluación disponibles en el conjunto de datos.
+
+La metodología contempla la organización y validación de los registros, el análisis exploratorio, la elaboración de tablas resumen y la generación de representaciones gráficas. Esto permite examinar las diferencias descriptivas entre coberturas, profundidades y tratamientos, así como los cambios de humedad a través del tiempo.
+
+## 5. Pregunta principal de investigación
 
 ¿Cómo varía la humedad volumétrica del suelo entre los distintos tipos de coberteras vegetales (Multispecies, Oat y Fallow), considerando las profundidades de 7, 12 y 20 cm?
 
-**Resultados:** [Consultar resultados de la pregunta 1](05_documentacion/resultados_pregunta1.md)
+**Resultados:** [Consultar resultados del análisis](05_documentacion/resultados_pregunta1.md)
 
-![Pregunta 1](04_resultados/graficos/figura_pregunta1.png)
+![Humedad volumétrica según cultivo y profundidad](04_resultados/graficos/figura_pregunta1.png)
 
-### Pregunta 2. Tratamientos de manejo
+Los análisis complementarios consideran los tratamientos de manejo, la variación temporal y la interacción entre cultivo, tratamiento y profundidad. Se encuentran desarrollados en la documentación del proyecto.
 
-¿Cómo varía la humedad volumétrica del suelo entre los distintos tratamientos de manejo (Grazing, Incorporation, Soiling y Fallow), considerando los tipos de coberteras vegetales y las profundidades de 7, 12 y 20 cm?
+[Consultar las preguntas exploratorias complementarias](05_documentacion/preguntas_exploratorias.md)
 
-**Resultados:** [Consultar resultados de la pregunta 2](05_documentacion/resultados_pregunta2.md)
-
-![Pregunta 2](04_resultados/graficos/figura_pregunta2.png)
-
-### Pregunta 3. Variación temporal
-
-¿Cómo varía la humedad volumétrica del suelo a lo largo del período de evaluación, considerando los tipos de coberteras vegetales y las profundidades de 7, 12 y 20 cm?
-
-**Resultados:** [Consultar resultados de la pregunta 3](05_documentacion/resultados_pregunta3.md)
-
-![Pregunta 3](04_resultados/graficos/figura_pregunta3.png)
-
-![Variación temporal general](04_resultados/graficos/figura_pregunta3_general.png)
-
-### Pregunta 4. Interacción entre cultivo y tratamiento
-
-¿Cómo varía la humedad volumétrica del suelo entre los tratamientos de manejo según el tipo de cobertera vegetal y la profundidad?
-
-**Resultados:** [Consultar resultados de la pregunta 4](05_documentacion/resultados_pregunta4.md)
-
-![Pregunta 4](04_resultados/graficos/figura_pregunta4_interaccion.png)
-
-## 5. Principales resultados
+## 6. Principales resultados
 
 De manera descriptiva, la humedad volumétrica promedio aumenta con la profundidad en los tres tipos de cultivo. A 20 cm, los promedios se aproximan al 30 %. Las diferencias entre tratamientos y cultivos varían según la profundidad evaluada.
 
 Estos resultados corresponden a un análisis exploratorio y no deben interpretarse como evidencia de diferencias estadísticamente significativas ni de relaciones causales.
 
-## 6. Documentación del proyecto
+## 7. Documentación del proyecto
 
 - [Preguntas exploratorias](05_documentacion/preguntas_exploratorias.md)
 - [Diccionario de datos](05_documentacion/diccionario_datos.md)
@@ -71,7 +56,7 @@ Estos resultados corresponden a un análisis exploratorio y no deben interpretar
 - [Lectura e interpretación de gráficos](05_documentacion/lectura_graficos.md)
 - [Documento de análisis en Quarto](05_documentacion/analisis_tesis.qmd)
 
-## 7. Organización del repositorio
+## 8. Organización del repositorio
 
 - `01_datos/`: datos crudos, procesados y finales.
 - `02_scripts/`: importación, validación, limpieza y análisis.
@@ -79,7 +64,7 @@ Estos resultados corresponden a un análisis exploratorio y no deben interpretar
 - `04_resultados/`: gráficos y tablas.
 - `05_documentacion/`: preguntas, resultados, diccionario y documentación.
 
-## 8. Reproducibilidad
+## 9. Reproducibilidad
 
 El análisis se desarrolla utilizando R, RStudio y Quarto. Para restaurar las dependencias del proyecto:
 
@@ -94,7 +79,15 @@ Para generar el documento de análisis:
 quarto::quarto_render("05_documentacion/analisis_tesis.qmd")
 ```
 
-## 9. Licencia y citación
+## 10. Alcances y limitaciones del análisis
+
+El análisis permite describir y comparar el comportamiento de la humedad volumétrica del suelo entre los tres tipos de cobertura considerados, las profundidades de 7, 12 y 20 cm y los tratamientos de manejo registrados. También permite explorar la variación temporal de la humedad durante el período de evaluación.
+
+Los resultados deben interpretarse considerando el alcance del conjunto de datos y el carácter exploratorio de este trabajo. Las mediciones disponibles corresponden a fechas y profundidades específicas, por lo que no representan necesariamente el comportamiento hídrico de todo el perfil del suelo.
+
+Asimismo, las diferencias observadas en los promedios no permiten establecer por sí solas relaciones causales ni concluir que una cobertura retiene más agua que otra. Para ello sería necesario complementar el análisis con evaluaciones estadísticas y otras variables relacionadas con las propiedades del suelo y el desarrollo de las coberturas.
+
+## 11. Licencia y citación
 
 Consultar los archivos `LICENSE` y `CITATION.cff`.
 
