@@ -1,64 +1,103 @@
-# Proyecto final: Coberteras vegetales y humedad del suelo
+# Proyecto de investigación: Coberteras vegetales y humedad del suelo
 
-**Autora:** Rosalía Curiqueo
+**Autora:** Rosalía Curiqueo  
+**Programa:** Magíster en Fisiología y Producción Vegetal
 
-## Descripción
-Este proyecto analiza la humedad del perfil del suelo bajo diferentes tipos de coberteras vegetales, utilizando datos de humedad volumétrica y otras variables registradas durante el ensayo.
+## 1. Descripción del proyecto
 
-## Objetivo
-Explorar las diferencias de humedad del suelo entre los sistemas de cultivo y las distintas profundidades evaluadas.
+Este proyecto analiza la dinámica de la humedad del perfil del suelo bajo diferentes tipos de coberteras vegetales y tratamientos de manejo. Se utilizan mediciones de humedad volumétrica del suelo (VWC) obtenidas durante el período de evaluación.
 
-## Datos del estudio
-- Cultivos: Multispecies, Oat y Fallow.
-- Profundidades: 7, 12 y 20 cm.
-- Variable principal: humedad volumétrica del suelo (VWC, %).
-- Base de datos procesada: `01_datos/datos_procesados/humedad_datos_limpios.csv`.
+## 2. Objetivo
 
-## Resultados principales
-La humedad volumétrica promedio aumenta con la profundidad en los tres sistemas de cultivo. A 20 cm, los valores promedio se aproximan al 30 %.
+Explorar las variaciones de la humedad volumétrica del suelo entre los tipos de coberteras vegetales, tratamientos de manejo y profundidades evaluadas.
 
-### Humedad volumétrica según cultivo y profundidad
-![Humedad volumétrica por cultivo y profundidad](04_resultados/graficos/figura_pregunta1.png)
+## 3. Características del conjunto de datos
 
-El proyecto también incluye análisis de variación temporal, comparación de tratamientos e interacción entre cultivo, tratamiento y profundidad.
+- **Cultivos:** Multispecies, Oat y Fallow.
+- **Tratamientos:** Grazing, Incorporation, Soiling y Fallow.
+- **Profundidades:** 7, 12 y 20 cm.
+- **Variable principal:** humedad volumétrica (VWC, %).
+- **Base de datos procesada:** `01_datos/datos_procesados/humedad_datos_limpios.csv`.
 
-## Organización del proyecto
-- `01_datos/`: datos del ensayo, organizados en datos crudos, procesados y finales.
-- `02_scripts/`: archivos de importación, validación, limpieza y análisis.
-- `03_funciones/`: funciones utilizadas en el análisis.
-- `04_resultados/`: gráficos y tablas generados.
-- `05_documentacion/`: diccionario de datos, descripción del conjunto de datos, preguntas y resultados exploratorios.
+## 4. Preguntas exploratorias
 
-## Requisitos
-- R versión 4.6.1.
-- RStudio.
-- Quarto.
-- Paquete `renv` para gestionar las versiones de los paquetes.
+El análisis se organiza en cuatro preguntas que permiten estudiar la humedad del suelo desde distintas perspectivas.
 
-## Reproducibilidad
-Para reproducir el análisis, clonar o descargar el repositorio y abrir el proyecto en RStudio.
+### Pregunta 1. Coberteras vegetales y profundidad
 
-### 1. Restaurar los paquetes
-Si `renv` no está instalado, ejecutar:
+¿Cómo varía la humedad volumétrica del suelo entre los distintos tipos de coberteras vegetales (Multispecies, Oat y Fallow), considerando las profundidades de 7, 12 y 20 cm?
+
+**Resultados:** [Consultar resultados de la pregunta 1](05_documentacion/resultados_pregunta1.md)
+
+![Pregunta 1](04_resultados/graficos/figura_pregunta1.png)
+
+### Pregunta 2. Tratamientos de manejo
+
+¿Cómo varía la humedad volumétrica del suelo entre los distintos tratamientos de manejo (Grazing, Incorporation, Soiling y Fallow), considerando los tipos de coberteras vegetales y las profundidades de 7, 12 y 20 cm?
+
+**Resultados:** [Consultar resultados de la pregunta 2](05_documentacion/resultados_pregunta2.md)
+
+![Pregunta 2](04_resultados/graficos/figura_pregunta2.png)
+
+### Pregunta 3. Variación temporal
+
+¿Cómo varía la humedad volumétrica del suelo a lo largo del período de evaluación, considerando los tipos de coberteras vegetales y las profundidades de 7, 12 y 20 cm?
+
+**Resultados:** [Consultar resultados de la pregunta 3](05_documentacion/resultados_pregunta3.md)
+
+![Pregunta 3](04_resultados/graficos/figura_pregunta3.png)
+
+![Variación temporal general](04_resultados/graficos/figura_pregunta3_general.png)
+
+### Pregunta 4. Interacción entre cultivo y tratamiento
+
+¿Cómo varía la humedad volumétrica del suelo entre los tratamientos de manejo según el tipo de cobertera vegetal y la profundidad?
+
+**Resultados:** [Consultar resultados de la pregunta 4](05_documentacion/resultados_pregunta4.md)
+
+![Pregunta 4](04_resultados/graficos/figura_pregunta4_interaccion.png)
+
+## 5. Principales resultados
+
+De manera descriptiva, la humedad volumétrica promedio aumenta con la profundidad en los tres tipos de cultivo. A 20 cm, los promedios se aproximan al 30 %. Las diferencias entre tratamientos y cultivos varían según la profundidad evaluada.
+
+Estos resultados corresponden a un análisis exploratorio y no deben interpretarse como evidencia de diferencias estadísticamente significativas ni de relaciones causales.
+
+## 6. Documentación del proyecto
+
+- [Preguntas exploratorias](05_documentacion/preguntas_exploratorias.md)
+- [Diccionario de datos](05_documentacion/diccionario_datos.md)
+- [Descripción del conjunto de datos](05_documentacion/descripcion_dataset.md)
+- [Lectura e interpretación de gráficos](05_documentacion/lectura_graficos.md)
+- [Documento de análisis en Quarto](05_documentacion/analisis_tesis.qmd)
+
+## 7. Organización del repositorio
+
+- `01_datos/`: datos crudos, procesados y finales.
+- `02_scripts/`: importación, validación, limpieza y análisis.
+- `03_funciones/`: funciones utilizadas en el proyecto.
+- `04_resultados/`: gráficos y tablas.
+- `05_documentacion/`: preguntas, resultados, diccionario y documentación.
+
+## 8. Reproducibilidad
+
+El análisis se desarrolla utilizando R, RStudio y Quarto. Para restaurar las dependencias del proyecto:
+
 ```r
 install.packages("renv")
-```
-
-Luego restaurar las dependencias registradas en `renv.lock`:
-```r
 renv::restore()
 ```
 
-### 2. Generar el análisis
-Desde la raíz del proyecto, ejecutar:
+Para generar el documento de análisis:
+
 ```r
 quarto::quarto_render("05_documentacion/analisis_tesis.qmd")
 ```
 
-El documento generado permite consultar los procedimientos, resultados, tablas y gráficos del análisis exploratorio.
+## 9. Licencia y citación
 
-## Licencia y citación
-El proyecto incluye los archivos `LICENSE` y `CITATION.cff` con información sobre su licencia y citación.
+Consultar los archivos `LICENSE` y `CITATION.cff`.
 
 ## Autora
+
 Rosalía Curiqueo | Magíster en Fisiología y Producción Vegetal
